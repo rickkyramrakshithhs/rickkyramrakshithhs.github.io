@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakshith H.S — CMA Candidate | Financial &amp; Cost Accounting</title>
+<meta name="description" content="Rakshith H.S — B.Com Finance graduate, CMA Intermediate Group I qualified. Portfolio in financial accounting, reconciliation, and cost management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2531;
+    --ink-soft:#2A3646;
+    --ink-softer:#334158;
+    --paper:#F5F1E8;
+    --paper-line:#E4DDCB;
+    --brass:#B08D57;
+    --brass-soft:#D9BE8F;
+    --verified:#4B7A5A;
+    --verified-soft:#6FA07D;
+    --slate:#5A6472;
+    --slate-light:#8A93A0;
+    --off-white:#F9F7F1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--brass);color:var(--ink);}
+  a{color:inherit;}
+
+  /* ---------- AMBIENT BACKGROUND ---------- */
+  .ledger-bg{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(rgba(245,241,232,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,241,232,0.035) 1px, transparent 1px);
+    background-size:38px 38px;
+    -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+  }
+  .ledger-glow{
+    position:fixed;
+    top:-200px;
+    right:-150px;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle, rgba(176,141,87,0.14) 0%, transparent 70%);
+    z-index:0;
+    pointer-events:none;
+    animation:drift 16s ease-in-out infinite alternate;
+  }
+  .ledger-glow-2{
+    position:fixed;
+    bottom:-250px;
+    left:-200px;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(75,122,90,0.10) 0%, transparent 70%);
+    z-index:0;
+    pointer-events:none;
+    animation:drift 20s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes drift{
+    from{transform:translate(0,0);}
+    to{transform:translate(-40px,50px);}
+  }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- NAV ---------- */
+  nav.topnav{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:rgba(28,37,49,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(245,241,232,0.10);
+  }
+  .nav-inner{
+    max-width:920px;
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .nav-mark{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:.04em;
+    color:var(--off-white);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .nav-mark .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--verified-soft);
+    box-shadow:0 0 8px var(--verified-soft);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:.4;}
+  }
+  .nav-links{display:flex;gap:26px;list-style:none;}
+  .nav-links a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--slate-light);
+    text-decoration:none;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--brass-soft);}
+  @media(max-width:640px){ .nav-links{gap:16px;} .nav-links a{font-size:10.5px;} }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:100px 0 76px;
+    border-bottom:1px solid rgba(245,241,232,0.12);
+    position:relative;
+  }
+  .ledger-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass-soft);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:28px;
+    opacity:0;
+    animation:fadeUp .7s ease forwards;
+  }
+  .ledger-tag::before{
+    content:"";
+    width:26px;
+    height:1px;
+    background:var(--brass-soft);
+  }
+  h1.name{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(42px,7.5vw,68px);
+    line-height:1.03;
+    letter-spacing:-0.015em;
+    color:var(--off-white);
+    opacity:0;
+    animation:fadeUp .7s ease .1s forwards;
+  }
+  .role-line{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:15px;
+    color:var(--brass-soft);
+    margin-top:18px;
+    letter-spacing:.02em;
+    opacity:0;
+    animation:fadeUp .7s ease .2s forwards;
+  }
+  .role-line span.divider{color:var(--slate-light);margin:0 8px;}
+  .hero-desc{
+    margin-top:26px;
+    max-width:580px;
+    font-size:17px;
+    line-height:1.68;
+    color:#C9D0D9;
+    opacity:0;
+    animation:fadeUp .7s ease .3s forwards;
+  }
+  .hero-cta{
+    margin-top:38px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:fadeUp .7s ease .4s forwards;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    letter-spacing:.04em;
+    padding:14px 24px;
+    border-radius:3px;
+    text-decoration:none;
+    transition:all .2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    position:relative;
+    overflow:hidden;
+  }
+  .btn-primary{
+    background:var(--brass);
+    color:var(--ink);
+    font-weight:600;
+  }
+  .btn-primary:hover{background:var(--brass-soft);transform:translateY(-2px);box-shadow:0 8px 20px rgba(176,141,87,0.28);}
+  .btn-ghost{
+    border:1px solid rgba(245,241,232,0.25);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{border-color:var(--brass-soft);color:var(--brass-soft);transform:translateY(-2px);}
+
+  /* signature seal */
+  .seal{
+    position:absolute;
+    top:96px;
+    right:0;
+    width:118px;
+    height:118px;
+    opacity:0;
+    animation:sealIn .8s ease .5s forwards, sealSpin 40s linear infinite;
+  }
+  @keyframes sealIn{
+    from{opacity:0;transform:scale(.7) rotate(-18deg);}
+    to{opacity:1;transform:scale(1) rotate(-12deg);}
+  }
+  @keyframes sealSpin{
+    from{transform:rotate(-12deg);}
+    to{transform:rotate(348deg);}
+  }
+  @media(max-width:760px){ .seal{display:none;} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    padding:70px 0;
+    border-bottom:1px solid rgba(245,241,232,0.10);
+  }
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  .entry-code{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--slate-light);
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .entry-code::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:rgba(245,241,232,0.10);
+  }
+  h2.entry-title{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:29px;
+    color:var(--off-white);
+    margin-bottom:26px;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .about-text{
+    font-size:16px;
+    line-height:1.78;
+    color:#C9D0D9;
+    max-width:650px;
+  }
+  .status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--verified-soft);
+    border:1px solid rgba(75,122,90,0.4);
+    background:rgba(75,122,90,0.08);
+    padding:7px 14px;
+    border-radius:3px;
+    margin-top:22px;
+    width:fit-content;
+  }
+  .status-pill::before{content:"✓";font-weight:700;}
+
+  /* ---------- SKILLS (card grid with icons) ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  @media(max-width:640px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-card{
+    background:var(--ink-soft);
+    border:1px solid rgba(245,241,232,0.10);
+    border-radius:5px;
+    padding:20px 22px;
+    transition:transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .skill-card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(176,141,87,0.4);
+    background:var(--ink-softer);
+  }
+  .skill-card .icon{
+    width:30px;height:30px;
+    margin-bottom:12px;
+    color:var(--brass-soft);
+  }
+  .skill-card h4{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.03em;
+    color:var(--off-white);
+    margin-bottom:8px;
+    text-transform:uppercase;
+  }
+  .skill-card p{
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--slate-light);
+  }
+  .skill-card.wide{grid-column:1 / -1;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .project-card{
+    background:var(--ink-soft);
+    border:1px solid rgba(245,241,232,0.10);
+    border-left:3px solid var(--brass);
+    border-radius:3px;
+    padding:26px 28px;
+    margin-bottom:16px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .project-card:hover{transform:translateX(4px);box-shadow:-4px 8px 24px rgba(0,0,0,0.25);}
+  .project-card:last-child{margin-bottom:0;}
+  .project-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .project-name{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    color:var(--off-white);
+  }
+  .project-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--verified-soft);
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+  .project-desc{
+    font-size:14.5px;
+    line-height:1.68;
+    color:var(--slate-light);
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:16px 0;
+    border-bottom:1px solid rgba(245,241,232,0.08);
+    flex-wrap:wrap;
+    gap:6px;
+    transition:padding-left .2s ease;
+  }
+  .edu-row:hover{padding-left:6px;}
+  .edu-row:last-child{border-bottom:none;}
+  .edu-left .edu-title{font-size:15.5px;color:var(--off-white);font-weight:500;}
+  .edu-left .edu-sub{font-size:13px;color:var(--slate-light);margin-top:3px;}
+  .edu-right{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--brass-soft);
+    white-space:nowrap;
+  }
+
+  /* ---------- TRIAL BALANCE / CONTACT ---------- */
+  .balance-section{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:6px;
+    padding:46px 42px;
+    margin:70px 0;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,0.30);
+  }
+  .balance-section::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;
+    height:4px;
+    background:linear-gradient(90deg, var(--brass), var(--verified));
+  }
+  .balance-header{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--slate);
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid var(--paper-line);
+    padding-bottom:14px;
+    margin-bottom:22px;
+  }
+  .balance-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+  }
+  .balance-col h3{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:14px;
+  }
+  .balance-col ul{list-style:none;}
+  .balance-col li{
+    font-size:14px;
+    color:var(--ink-soft);
+    padding:10px 0;
+    border-bottom:1px dashed var(--paper-line);
+  }
+  .balance-col li:last-child{border-bottom:none;}
+  .balance-total{
+    margin-top:28px;
+    padding-top:20px;
+    border-top:2px solid var(--ink);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .balance-total-label{font-size:13px;letter-spacing:.06em;color:var(--slate);}
+  .balance-total-value{
+    font-size:15px;font-weight:600;color:var(--verified);
+    display:flex;align-items:center;gap:6px;
+  }
+
+  footer{
+    padding:50px 0 70px;
+    text-align:center;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    flex-wrap:wrap;
+    margin-top:22px;
+  }
+  .contact-links a{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--brass-soft);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    padding-bottom:2px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .contact-links a:hover{border-color:var(--brass-soft);color:var(--off-white);}
+  .footer-note{
+    margin-top:36px;
+    font-size:12px;
+    color:var(--slate-light);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media(max-width:640px){
+    header.hero{padding:64px 0 50px;}
+    .balance-grid{grid-template-columns:1fr;}
+    .project-head{flex-direction:column;align-items:flex-start;}
+    .balance-section{padding:34px 24px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ledger-bg"></div>
+<div class="ledger-glow"></div>
+<div class="ledger-glow-2"></div>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <div class="nav-mark"><span class="dot"></span> RAKSHITH H.S</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="ledger-tag">Personal Ledger — Prepared for Review</div>
+    <h1 class="name">Rakshith H.S</h1>
+    <div class="role-line">B.Com (Finance) · CMA Candidate<span class="divider">/</span>Financial &amp; Cost Accounting</div>
+    <p class="hero-desc">
+      Detail-oriented finance graduate with a strong foundation in
+      financial accounting and cost &amp; management accounting — the core
+      of the CMA discipline. Grounded in journal entries, ledger
+      management, and bank reconciliation, with working exposure to
+      financial statement analysis, auditing fundamentals, and taxation
+      concepts. B.Com in Finance with a 9.02 CGPA, CMA Foundation cleared,
+      and CMA Intermediate Group I qualified.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#" target="_blank">Download Résumé ↓</a>
+      <a class="btn btn-ghost" href="mailto:rickkyramrakshithhs@gmail.com">Email Me</a>
+    </div>
+
+    <svg class="seal" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="60" cy="60" r="56" fill="none" stroke="#B08D57" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#B08D57" stroke-width="1"/>
+      <path id="sealCircle" d="M60,14 A46,46 0 1,1 59.9,14" fill="none"/>
+      <text font-family="IBM Plex Mono, monospace" font-size="8.6" fill="#D9BE8F" letter-spacing="2.2">
+        <textPath href="#sealCircle" startOffset="2%">CMA CANDIDATE • VERIFIED CREDENTIALS • ICMAI •</textPath>
+      </text>
+      <text x="60" y="56" text-anchor="middle" font-family="Fraunces, serif" font-size="15" fill="#F9F7F1" font-weight="600">CMA</text>
+      <text x="60" y="72" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7" fill="#8A93A0" letter-spacing="1">GROUP I</text>
+    </svg>
+  </header>
+
+  <section id="about" class="reveal">
+    <div class="entry-code">Note 01 — Overview</div>
+    <h2 class="entry-title">About</h2>
+    <div class="about-grid">
+      <p class="about-text">
+        I completed my B.Com in Finance at Cambridge College (Bengaluru) with
+        a 9.02 CGPA, and I've since qualified CMA Foundation and CMA
+        Intermediate Group I with the Institute of Cost Accountants of India
+        (ICMAI) — a certification built specifically around cost and
+        management accounting. My core strength is financial accounting:
+        journal entries, ledger management, and bank reconciliation, with
+        practical exposure to Tally Prime. Alongside this, I've built working
+        familiarity with financial statement analysis, auditing fundamentals,
+        and taxation and e-filing concepts through academic training and
+        short professional certifications. I'm looking for an entry-level
+        role where I can put my accounting and cost-management foundation to
+        work — accounts executive, financial analyst, or a similar core
+        finance function.
+      </p>
+      <div class="status-pill">CMA Intermediate Group I — Qualified</div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="entry-code">Note 02 — Chart of Skills</div>
+    <h2 class="entry-title">Core Competencies</h2>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        <h4>Financial Accounting</h4>
+        <p>Journal entries, ledger management, financial accounting fundamentals — core strength from CMA coursework</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>
+        <h4>Reconciliation</h4>
+        <p>Bank reconciliation (basic), voucher entry, computerized accounting via Tally Prime</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <h4>Cost &amp; Management</h4>
+        <p>Foundation built through CMA Foundation &amp; Intermediate Group I (ICMAI)</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M11 20V4M18 20v-7"/></svg>
+        <h4>Financial Analysis</h4>
+        <p>Basic financial &amp; ratio analysis, financial statement fundamentals</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        <h4>Audit &amp; Taxation</h4>
+        <p>Working familiarity — auditing fundamentals and e-filing/statutory return concepts, from CMA &amp; workplace-readiness training</p>
+      </div>
+
+      <div class="skill-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+        <h4>Tools</h4>
+        <p>Microsoft Excel (basic), Microsoft Word &amp; PowerPoint, Tally Prime (basic)</p>
+      </div>
+
+      <div class="skill-card wide">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+        <h4>Certifications</h4>
+        <p>Financial Role Readiness Program &amp; Essential Workplace Skills (S.G.K Skill Solutions) · Communication &amp; Soft Skills, NPTEL via IIT Madras (through ICMAI) · Tally Prime Basic (ICMAI) · E-Filing Overview (ICMAI)</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="entry-code">Note 03 — Work Papers</div>
+    <h2 class="entry-title">Experience</h2>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">Sales &amp; Business Development Intern — Bajaj Finserv</div>
+        <div class="project-tag">Sep 2024 – Nov 2024</div>
+      </div>
+      <p class="project-desc">
+        Assisted customers with account aggregator onboarding and verification,
+        ensuring accuracy and adherence to organizational procedures. Verified
+        customer information and supporting documentation to facilitate the
+        approval process, conducted market research to identify business
+        opportunities, and collaborated with the team to maintain accurate
+        records and documentation.
+      </p>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="entry-code">Note 04 — Education &amp; Standing</div>
+    <h2 class="entry-title">Education</h2>
+    <div class="edu-row">
+      <div class="edu-left">
+        <div class="edu-title">B.Com. (Finance)</div>
+        <div class="edu-sub">Cambridge College · CGPA 9.02/10</div>
+      </div>
+      <div class="edu-right">2022 – 2025</div>
+    </div>
+    <div class="edu-row">
+      <div class="edu-left">
+        <div class="edu-title">CMA Intermediate — Group I</div>
+        <div class="edu-sub">The Institute of Cost Accountants of India (ICMAI)</div>
+      </div>
+      <div class="edu-right">Qualified · 2026</div>
+    </div>
+    <div class="edu-row">
+      <div class="edu-left">
+        <div class="edu-title">CMA Foundation</div>
+        <div class="edu-sub">The Institute of Cost Accountants of India (ICMAI) · Score 70%</div>
+      </div>
+      <div class="edu-right">2023</div>
+    </div>
+    <div class="edu-row">
+      <div class="edu-left">
+        <div class="edu-title">Pre-University Course (Commerce)</div>
+        <div class="edu-sub">Mahadeva Pre-University College · Statistics, Economics, Business Studies, Accountancy · 95%</div>
+      </div>
+      <div class="edu-right">2020 – 2022</div>
+    </div>
+    <div class="edu-row">
+      <div class="edu-left">
+        <div class="edu-title">SSLC</div>
+        <div class="edu-sub">Citizen's English School · 90.72%</div>
+      </div>
+      <div class="edu-right">2020</div>
+    </div>
+  </section>
+
+  <div class="balance-section reveal">
+    <div class="balance-header">
+      <span>Trial Balance</span>
+      <span>As Prepared Today</span>
+    </div>
+    <div class="balance-grid">
+      <div class="balance-col">
+        <h3>Debit — What I Bring</h3>
+        <ul>
+          <li>Analytical rigor &amp; attention to detail</li>
+          <li>CMA Inter Group I qualified, 9.02 CGPA B.Com</li>
+          <li>Real client-facing internship experience</li>
+        </ul>
+      </div>
+      <div class="balance-col">
+        <h3>Credit — What I'm Looking For</h3>
+        <ul>
+          <li>Entry-level role in accounting, cost accounting, or financial analysis</li>
+          <li>A team that mentors early-career finance talent</li>
+          <li>Based in Bengaluru — open to relocation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="balance-total">
+      <span class="balance-total-label">Net Balance</span>
+      <span class="balance-total-value">✓ Reconciled — Let's talk</span>
+    </div>
+  </div>
+
+  <footer id="contact" class="reveal">
+    <div class="entry-code" style="justify-content:center;">Note 05 — Contact</div>
+    <h2 class="entry-title" style="text-align:center;">Get In Touch</h2>
+    <div class="contact-links">
+      <a href="mailto:rickkyramrakshithhs@gmail.com">rickkyramrakshithhs@gmail.com</a>
+      <a href="tel:+918310827304">+91 83108 27304</a>
+    </div>
+    <div class="footer-note">Prepared with care · Bengaluru, India</div>
+  </footer>
+</div>
+
+<script>
+  // Scroll-reveal for sections
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
